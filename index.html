@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Axel Manzano — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0f;
+    --bg2: #161618;
+    --bg3: #1e1e21;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0ede8;
+    --muted: #888580;
+    --accent: #c8f060;
+    --accent2: #8af0c8;
+    --accent3: #f0c860;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Outfit', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(14,14,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+
+  .hero-desc strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border: 0.5px solid var(--border2);
+    border-radius: 999px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .badge.green { border-color: rgba(138,240,200,0.3); color: var(--accent2); }
+  .badge.yellow { border-color: rgba(200,240,96,0.3); color: var(--accent); }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: var(--sans);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0e0e0f;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover { background: #b8e050; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 0.5px solid var(--border2);
+  }
+
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.3); background: var(--bg2); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 2.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 0.5px;
+    background: var(--border2);
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 550px;
+    margin-bottom: 3rem;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 1rem;
+  }
+
+  .project-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+
+  .project-number {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .project-tagline {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-family: var(--mono);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    max-width: 600px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .project-decisions {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .decision-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .decision-item {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .decision-item::before {
+    content: '—';
+    color: var(--border2);
+    flex-shrink: 0;
+  }
+
+  .decision-item strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .link-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+  .link-btn.primary { border-color: rgba(200,240,96,0.35); color: var(--accent); }
+  .link-btn.primary:hover { background: rgba(200,240,96,0.08); }
+
+  .project-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    min-width: 160px;
+  }
+
+  .project-type {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .type-saas { background: rgba(138,240,200,0.1); color: var(--accent2); border: 0.5px solid rgba(138,240,200,0.2); }
+  .type-sys { background: rgba(200,240,96,0.1); color: var(--accent); border: 0.5px solid rgba(200,240,96,0.2); }
+  .type-php { background: rgba(240,200,96,0.1); color: var(--accent3); border: 0.5px solid rgba(240,200,96,0.2); }
+
+  /* SOBRE MÍ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .skills-section {
+    margin-top: 2rem;
+  }
+
+  .skills-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.5rem 0.75rem;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .skill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* CURSOS */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .course-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .course-card:hover { border-color: var(--border2); }
+
+  .course-provider {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .course-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+
+  .course-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .contact-quote em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    color: var(--text);
+  }
+
+  .contact-link:hover { border-color: var(--border2); background: var(--bg3); }
+
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .contact-link-info { flex: 1; }
+  .contact-link-label { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); letter-spacing: 0.06em; }
+  .contact-link-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 0.8rem; color: var(--muted); font-family: var(--mono); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-aside { align-items: flex-start; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">david.axel</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="top">
+  <div class="hero">
+    <p class="hero-label">Estudiante de Ciencias de la Informática · CDMX 🇲🇽</p>
+    <h1 class="hero-name">David Axel<br><em>Manzano</em></h1>
+    <p class="hero-desc">
+      Construyo software con <strong>arquitectura limpia</strong> y pienso en producto.<br>
+      Aspiro a Product Manager en IT — entiendo tanto el código como el <strong>por qué</strong> detrás de cada decisión.
+    </p>
+    <div class="hero-badges">
+      <span class="badge yellow">Python · Flask</span>
+      <span class="badge yellow">SQL Server · SQLAlchemy</span>
+      <span class="badge yellow">Docker</span>
+      <span class="badge green">Arquitectura Hexagonal</span>
+      <span class="badge green">Patrones de diseño</span>
+      <span class="badge">PHP · MySQL</span>
+      <span class="badge">Inglés avanzado</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+      <a href="https://www.linkedin.com/in/david-axel-manzano-hern%C3%A1ndez-769781400/" target="_blank" class="btn btn-secondary">LinkedIn →</a>
+      <a href="https://github.com/mhdavid405-cell" target="_blank" class="btn btn-secondary">GitHub →</a>
+    </div>
+    <p class="hero-scroll">Desplázate para ver más</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <p class="section-label reveal">Portafolio</p>
+  <h2 class="section-title reveal">Proyectos</h2>
+  <p class="section-sub reveal">Tres sistemas reales construidos con arquitectura hexagonal, Docker y pensamiento de producto. Cada uno incluye un PRODUCT.md que documenta el <em>por qué</em>.</p>
+
+  <!-- PROYECTO 1: LEARNING HUB -->
+  <div class="project-card reveal">
+    <div>
+      <p class="project-number">01</p>
+      <h3 class="project-title">Learning Hub</h3>
+      <p class="project-tagline">Mini SaaS de gestión de aprendizaje</p>
+      <p class="project-desc">
+        Sistema para centralizar recursos de aprendizaje dispersos en Udemy, YouTube, Platzi, blogs y documentación oficial. Incluye dashboard de progreso, filtros por categoría y la pregunta clave: "¿qué estudio hoy?". Construido con arquitectura hexagonal pura — el dominio no sabe que Flask o SQL Server existen.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python 3.12</span>
+        <span class="stack-tag">Flask 3.1</span>
+        <span class="stack-tag">SQL Server</span>
+        <span class="stack-tag">pyodbc</span>
+        <span class="stack-tag">pytest</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">GitHub Actions</span>
+      </div>
+      <div class="project-decisions">
+        <p class="decision-label">Decisiones de producto documentadas</p>
+        <div class="decision-item"><span><strong>Registro manual</strong> — hipótesis: el acto de registrar crea intención real de aprender. El scraping automático genera listas ruidosas sin compromiso.</span></div>
+        <div class="decision-item"><span><strong>Solo 3 features en el MVP</strong> — validar el valor del registro antes de añadir complejidad. OAuth e integraciones descartadas para V1.</span></div>
+        <div class="decision-item"><span><strong>Métrica de éxito definida</strong> — tasa de completado &gt; 40% valida la hipótesis principal del producto.</span></div>
+        <div class="decision-item"><span><strong>Tests sin base de datos</strong> — repositorio en memoria para tests de dominio instantáneos y confiables.</span></div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mhdavid405-cell/learning-hub" target="_blank" class="link-btn primary">GitHub →</a>
+        <a href="https://github.com/mhdavid405-cell/learning-hub/blob/master/PRODUCT.md" target="_blank" class="link-btn">PRODUCT.md</a>
+      </div>
+    </div>
+    <div class="project-aside">
+      <span class="project-type type-saas">Mini SaaS</span>
+    </div>
+  </div>
+
+  <!-- PROYECTO 2: SMARTGYM -->
+  <div class="project-card reveal">
+    <div>
+      <p class="project-number">02</p>
+      <h3 class="project-title">SmartGym</h3>
+      <p class="project-tagline">Sistema completo de gestión de gimnasio</p>
+      <p class="project-desc">
+        Sistema multi-rol (Admin / Entrenador / Cliente) para gestión completa de un gimnasio: membresías, pagos, rutinas de entrenamiento, dietas y seguimiento de progreso físico. API REST con 40+ endpoints, autenticación con bcrypt, decoradores de autorización por rol y CI/CD con GitHub Actions.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python 3.12</span>
+        <span class="stack-tag">Flask 2.3</span>
+        <span class="stack-tag">SQLAlchemy 2.0</span>
+        <span class="stack-tag">SQL Server</span>
+        <span class="stack-tag">bcrypt</span>
+        <span class="stack-tag">Bootstrap 5</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">pytest</span>
+      </div>
+      <div class="project-decisions">
+        <p class="decision-label">Decisiones de producto documentadas</p>
+        <div class="decision-item"><span><strong>3 roles con permisos distintos</strong> — no es una feature cosmética. Los roles son una restricción de seguridad: un cliente no puede ver datos de otros, un entrenador no puede borrar usuarios.</span></div>
+        <div class="decision-item"><span><strong>bcrypt en lugar de MD5</strong> — el proyecto anterior usaba MD5. MD5 es trivialmente rompible. bcrypt con salt automático es el estándar real.</span></div>
+        <div class="decision-item"><span><strong>Relaciones circulares en SQLAlchemy</strong> — documentado el problema y la solución: eliminar relationships bidireccionales problemáticas y resolver joins desde el repositorio.</span></div>
+        <div class="decision-item"><span><strong>Notificaciones y app móvil descartadas</strong> — alta complejidad sin validar el flujo base. Candidatos para V2.</span></div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mhdavid405-cell/smartgym-hexagonal" target="_blank" class="link-btn primary">GitHub →</a>
+        <a href="https://github.com/mhdavid405-cell/smartgym-hexagonal/blob/master/PRODUCT.md" target="_blank" class="link-btn">PRODUCT.md</a>
+      </div>
+    </div>
+    <div class="project-aside">
+      <span class="project-type type-sys">Sistema completo</span>
+    </div>
+  </div>
+
+  <!-- PROYECTO 3: CONSULTORIO -->
+  <div class="project-card reveal">
+    <div>
+      <p class="project-number">03</p>
+      <h3 class="project-title">Consultorio Médico</h3>
+      <p class="project-tagline">Migración de código espagueti a arquitectura hexagonal</p>
+      <p class="project-desc">
+        Sistema de gestión para consultorio médico nacido como proyecto escolar con PHP sin estructura — archivos mezclando SQL, lógica e HTML en la raíz. Migrado completamente a Arquitectura Hexagonal (Puertos y Adaptadores): registro de pacientes, agenda de citas, atención médica y generación de recetas imprimibles. Roles Admin/Doctor y Paciente.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">PHP 8.2</span>
+        <span class="stack-tag">MySQL 8.0</span>
+        <span class="stack-tag">Bootstrap 5</span>
+        <span class="stack-tag">SweetAlert2</span>
+        <span class="stack-tag">Docker</span>
+      </div>
+      <div class="project-decisions">
+        <p class="decision-label">Decisiones de producto documentadas</p>
+        <div class="decision-item"><span><strong>PHP puro sin frameworks</strong> — Laravel oculta decisiones. Para portafolio, cada línea debe ser explicable en una entrevista.</span></div>
+        <div class="decision-item"><span><strong>Receta como HTML imprimible</strong> — el 90% de los consultorios pequeños tienen impresoras básicas. Un PDF requiere librerías adicionales sin valor real para el usuario objetivo.</span></div>
+        <div class="decision-item"><span><strong>El problema del BOM</strong> — caracteres invisibles que rompían silenciosamente headers y sesiones. Documentado: la solución fue recrear archivos desde cero, no buscar y reemplazar.</span></div>
+        <div class="decision-item"><span><strong>Migración en 3 fases</strong> — estructura → credenciales por .env → limpieza. Cambiar todo de golpe habría roto el sistema.</span></div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mhdavid405-cell/consultorio-hexagonal" target="_blank" class="link-btn primary">GitHub →</a>
+        <a href="https://github.com/mhdavid405-cell/consultorio-hexagonal/blob/main/PRODUCT.md" target="_blank" class="link-btn">PRODUCT.md</a>
+      </div>
+    </div>
+    <div class="project-aside">
+      <span class="project-type type-php">Migración</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <p class="section-label reveal">Quién soy</p>
+  <h2 class="section-title reveal">Sobre mí</h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Soy estudiante de <strong>Ciencias de la Informática</strong> en CDMX. Construyo software con arquitectura limpia y pienso en producto — no solo en que el código funcione, sino en <strong>por qué existe y qué problema resuelve</strong>.
+      </p>
+      <p>
+        Mi camino empezó con código espagueti: PHP sin estructura, SQL mezclado con HTML, credenciales hardcodeadas. Hoy construyo sistemas con <strong>Arquitectura Hexagonal</strong>, Docker, CI/CD y documentación de producto real — el PRODUCT.md de cada proyecto existe porque creo que las decisiones técnicas merecen explicación.
+      </p>
+      <p>
+        Apunto a trabajar como <strong>Product Manager técnico</strong> en IT. Quiero el rol donde el puente entre desarrollo y producto es la posición, no el accidente.
+      </p>
+      <p>
+        Tengo <strong>inglés avanzado</strong> — leo documentación técnica, escribo código con comentarios en inglés y puedo sostener conversaciones técnicas sin problema.
+      </p>
+
+      <div class="skills-section">
+        <p class="skills-label">Stack técnico</p>
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot"></div>Python</div>
+          <div class="skill-item"><div class="skill-dot"></div>Flask</div>
+          <div class="skill-item"><div class="skill-dot"></div>SQL Server</div>
+          <div class="skill-item"><div class="skill-dot"></div>SQLAlchemy</div>
+          <div class="skill-item"><div class="skill-dot"></div>Docker</div>
+          <div class="skill-item"><div class="skill-dot"></div>PHP</div>
+          <div class="skill-item"><div class="skill-dot"></div>MySQL</div>
+          <div class="skill-item"><div class="skill-dot"></div>pytest</div>
+          <div class="skill-item"><div class="skill-dot"></div>GitHub Actions</div>
+          <div class="skill-item"><div class="skill-dot"></div>Bootstrap 5</div>
+          <div class="skill-item"><div class="skill-dot"></div>Git</div>
+          <div class="skill-item"><div class="skill-dot"></div>Linux</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Proyectos con arquitectura hexagonal documentados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Endpoints REST en SmartGym</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">PHP → Python</div>
+        <div class="stat-label">Progresión técnica documentada en el portafolio</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">B2+</div>
+        <div class="stat-label">Inglés — documentación técnica y entornos profesionales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FORMACIÓN -->
+<section id="formacion">
+  <p class="section-label reveal">Educación continua</p>
+  <h2 class="section-title reveal">Formación</h2>
+  <p class="section-sub reveal">Certificaciones y especializaciones de Coursera que complementan la carrera.</p>
+
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <p class="course-provider">Coursera · Google / University of Michigan</p>
+      <p class="course-name">Especialización en Python</p>
+      <p class="course-desc">Fundamentos, estructuras de datos, acceso a APIs web y bases de datos con Python.</p>
+    </div>
+    <div class="course-card reveal">
+      <p class="course-provider">Coursera</p>
+      <p class="course-name">Docker y Contenedores</p>
+      <p class="course-desc">Construcción de imágenes, Docker Compose, redes y despliegue reproducible.</p>
+    </div>
+    <div class="course-card reveal">
+      <p class="course-provider">Coursera</p>
+      <p class="course-name">Arquitectura Orientada a Objetos</p>
+      <p class="course-desc">Principios SOLID, diseño de clases, herencia, polimorfismo y encapsulación.</p>
+    </div>
+    <div class="course-card reveal">
+      <p class="course-provider">Coursera</p>
+      <p class="course-name">Patrones de Diseño</p>
+      <p class="course-desc">Patrones creacionales, estructurales y de comportamiento. Ports & Adapters aplicado en proyectos reales.</p>
+    </div>
+    <div class="course-card reveal">
+      <p class="course-provider">Licenciatura en curso</p>
+      <p class="course-name">Ciencias de la Informática</p>
+      <p class="course-desc">Bases teóricas de computación, algoritmos, estructuras de datos y sistemas.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-label reveal">¿Hablamos?</p>
+  <h2 class="section-title reveal">Contacto</h2>
+
+  <div class="contact-inner">
+    <div class="contact-quote reveal">
+      Busco una <em>pasantía</em> donde el código y el producto convivan en la misma conversación.
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:mhdavid405@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉</div>
+        <div class="contact-link-info">
+          <p class="contact-link-label">Email</p>
+          <p class="contact-link-value">mhdavid405@gmail.com</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/david-axel-manzano-hern%C3%A1ndez-769781400/" target="_blank" class="contact-link">
+        <div class="contact-link-icon">in</div>
+        <div class="contact-link-info">
+          <p class="contact-link-label">LinkedIn</p>
+          <p class="contact-link-value">David Axel Manzano</p>
+        </div>
+      </a>
+      <a href="https://github.com/mhdavid405-cell" target="_blank" class="contact-link">
+        <div class="contact-link-icon">gh</div>
+        <div class="contact-link-info">
+          <p class="contact-link-label">GitHub</p>
+          <p class="contact-link-value">mhdavid405-cell</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 David Axel Manzano Hernández</p>
+  <p>Construido con HTML · CSS · JS — sin frameworks</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
